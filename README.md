@@ -34,4 +34,8 @@ ctest --preset windows-release-tests
 - 实时状态来自截图识别，游戏策略不读取网页业务 JSON
 - 多模板识别提供候选排序和重叠抑制，后续可接入 GPU 推理后端
 
+## 持续集成
+
+`.github/workflows/ci.yml` 会在推送到 `main` 或提交 Pull Request 时自动执行 Windows MSVC 和 Linux GCC 编译测试。
+
 算法参考清单见 [docs/ALGORITHM_REFERENCES.md](docs/ALGORITHM_REFERENCES.md)。
