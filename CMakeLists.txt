@@ -9,6 +9,7 @@ option(MAA_MAHJONG_BUILD_TESTS "Build unit tests" ON)
 option(MAA_MAHJONG_ENABLE_MAA "Enable MaaFramework integration" OFF)
 
 add_library(maa_mahjong_core
+    src/turn_controller.cpp
     src/hand.cpp
     src/shanten.cpp
     src/strategy.cpp

@@ -2,6 +2,7 @@
 #include "mahjong/shanten.hpp"
 #include "mahjong/strategy.hpp"
 #include "mahjong/vision_decode.hpp"
+#include "automation/turn_controller.hpp"
 #include "maa/task_runner.hpp"
 #include "platform/platform.hpp"
 #include "vision/vision.hpp"
@@ -96,5 +97,27 @@ int main() {
     assert(decoded->count(mahjong::Tile{2}) == 1);
     const auto invalid_match = mahjong::decode_tile_match({"button", {0, 0, 1, 1}, 1.0F}, error);
     assert(!invalid_match.has_value());
+
+    const auto parsed_tiles = mahjong::parse_compact("123m456m789m111z22z");
+    assert(parsed_tiles.ok && parsed_tiles.tiles.size() == 14);
+    std::vector<vision::Match> full_hand_matches;
+    for (std::size_t index = 0; index < parsed_tiles.tiles.size(); ++index) {
+        full_hand_matches.push_back({parsed_tiles.tiles[index].compact(),
+                                     {static_cast<std::uint32_t>(index * 20), 100, 16, 24}, 0.99F});
+    }
+    automation::TurnController turn_controller;
+    automation::TurnDecision decision;
+    assert(turn_controller.decide_from_matches(full_hand_matches, 14, decision, error));
+    assert(decision.hand.size() == 14);
+    platform::Point discard_click{};
+    platform::CallbackInputSink discard_sink(
+        platform::Kind::Windows,
+        [&](platform::Point point, std::string&) {
+            discard_click = point;
+            return true;
+        });
+    assert(turn_controller.execute_discard(decision, discard_sink, error));
+    assert(discard_click.x == decision.discard_roi.x + decision.discard_roi.width / 2);
+    assert(discard_click.y == decision.discard_roi.y + decision.discard_roi.height / 2);
     return 0;
 }
