@@ -1,0 +1,21 @@
+# maa-mahjong-cpp 开发计划
+
+- [x] C++20 + CMake 工程骨架
+- [x] 牌表示、手牌解析和向听数
+- [x] 基础弃牌策略
+- [x] ROI 灰度模板匹配
+- [x] 平台截图和输入接口
+- [x] MAA 风格任务图
+- [x] Rust 算法参考迁移并删除旧 Rust 工程
+- [x] 多模板灰度匹配候选排序和重叠抑制
+- [x] Windows MSVC Release 构建和单元测试
+- [x] Windows 截图/点击适配器与 Android/Web 回调适配器
+- [ ] MaaFramework SDK 和 C API 接入
+- [ ] Android / 模拟器控制器
+- [ ] Windows 控制器
+- [ ] Chromium 网页控制器
+- [ ] 多模板牌面识别和去重
+- [ ] OCR 和牌面分类模型
+- [ ] GPU 推理后端
+- [ ] 完整麻将规则和计分
+- [ ] 本地模拟器、牌谱回放和性能基准

@@ -1,0 +1,33 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "windows-vs2022",
+      "displayName": "Windows Visual Studio 2022",
+      "generator": "Visual Studio 17 2022",
+      "architecture": "x64",
+      "binaryDir": "${sourceDir}/build-vs",
+      "cacheVariables": {
+        "CMAKE_CXX_STANDARD": "20",
+        "MAA_MAHJONG_BUILD_TESTS": "ON",
+        "MAA_MAHJONG_ENABLE_MAA": "OFF"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "windows-release",
+      "configurePreset": "windows-vs2022",
+      "configuration": "Release",
+      "jobs": 2
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "windows-release-tests",
+      "configurePreset": "windows-vs2022",
+      "configuration": "Release",
+      "output": { "outputOnFailure": true }
+    }
+  ]
+}
