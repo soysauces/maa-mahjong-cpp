@@ -1,6 +1,7 @@
 #include "mahjong/hand.hpp"
 #include "mahjong/shanten.hpp"
 #include "mahjong/strategy.hpp"
+#include "maa/task_runner.hpp"
 #include "platform/platform.hpp"
 #include "vision/vision.hpp"
 
@@ -52,5 +53,33 @@ int main() {
         [](platform::Point point, std::string&) { return point.x == 10 && point.y == 20; });
     assert(callback_sink.click({10, 20}, error));
     assert(callback_sink.kind() == platform::Kind::AndroidEmulator);
+
+    maa::TaskGraph graph;
+    assert(graph.add(maa::TaskNode{"detect", maa::RecognitionKind::Template, maa::ActionKind::Click,
+                                   {"finish"}, {}, std::nullopt, 3000, 1, 0}));
+    assert(graph.add(maa::TaskNode{"finish", maa::RecognitionKind::Always, maa::ActionKind::None}));
+    int recognition_calls = 0;
+    platform::CallbackFrameSource runner_source(
+        platform::Kind::Web,
+        [&](vision::GrayFrame& output, std::string&) {
+            output = *frame;
+            return true;
+        });
+    platform::Point clicked{};
+    platform::CallbackInputSink runner_sink(
+        platform::Kind::Web,
+        [&](platform::Point point, std::string&) {
+            clicked = point;
+            return true;
+        });
+    maa::TaskRunner runner;
+    maa::TaskRunnerCallbacks callbacks;
+    callbacks.recognize = [&](const maa::TaskNode&, const vision::GrayFrame&) {
+        ++recognition_calls;
+        return maa::RecognitionResult{recognition_calls == 2, vision::Roi{2, 1, 2, 2}};
+    };
+    assert(runner.run(graph, "detect", runner_source, runner_sink, callbacks, error));
+    assert(recognition_calls == 2);
+    assert(clicked.x == 3 && clicked.y == 2);
     return 0;
 }

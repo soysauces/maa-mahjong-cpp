@@ -10,6 +10,7 @@
 - [x] 多模板灰度匹配候选排序和重叠抑制
 - [x] Windows MSVC Release 构建和单元测试
 - [x] Windows 截图/点击适配器与 Android/Web 回调适配器
+- [x] MAA 风格任务图运行器，支持识别回调、重试、点击和节点跳转
 - [ ] MaaFramework SDK 和 C API 接入
 - [ ] Android / 模拟器控制器
 - [ ] Windows 控制器

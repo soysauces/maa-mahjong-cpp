@@ -15,6 +15,7 @@ add_library(maa_mahjong_core
     src/vision.cpp
     src/platform.cpp
     src/task_graph.cpp
+    src/task_runner.cpp
 )
 target_include_directories(maa_mahjong_core PUBLIC include)
 target_compile_features(maa_mahjong_core PUBLIC cxx_std_20)
