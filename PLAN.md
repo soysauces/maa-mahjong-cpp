@@ -11,6 +11,7 @@
 - [x] Windows MSVC Release 构建和单元测试
 - [x] Windows 截图/点击适配器与 Android/Web 回调适配器
 - [x] MAA 风格任务图运行器，支持识别回调、重试、点击和节点跳转
+- [x] 模板匹配结果转换为麻将牌和手牌状态
 - [ ] MaaFramework SDK 和 C API 接入
 - [ ] Android / 模拟器控制器
 - [ ] Windows 控制器

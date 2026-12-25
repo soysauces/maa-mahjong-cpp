@@ -1,6 +1,7 @@
 #include "mahjong/hand.hpp"
 #include "mahjong/shanten.hpp"
 #include "mahjong/strategy.hpp"
+#include "mahjong/vision_decode.hpp"
 #include "maa/task_runner.hpp"
 #include "platform/platform.hpp"
 #include "vision/vision.hpp"
@@ -81,5 +82,19 @@ int main() {
     assert(runner.run(graph, "detect", runner_source, runner_sink, callbacks, error));
     assert(recognition_calls == 2);
     assert(clicked.x == 3 && clicked.y == 2);
+
+    const std::vector<vision::Match> tile_matches{
+        {"tile_3m", {30, 0, 10, 10}, 0.98F},
+        {"1m", {10, 0, 10, 10}, 0.99F},
+        {"2m", {20, 0, 10, 10}, 0.97F},
+    };
+    const auto decoded = mahjong::hand_from_matches(tile_matches, error);
+    assert(decoded.has_value());
+    assert(decoded->size() == 3);
+    assert(decoded->count(mahjong::Tile{0}) == 1);
+    assert(decoded->count(mahjong::Tile{1}) == 1);
+    assert(decoded->count(mahjong::Tile{2}) == 1);
+    const auto invalid_match = mahjong::decode_tile_match({"button", {0, 0, 1, 1}, 1.0F}, error);
+    assert(!invalid_match.has_value());
     return 0;
 }

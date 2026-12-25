@@ -12,6 +12,7 @@ add_library(maa_mahjong_core
     src/hand.cpp
     src/shanten.cpp
     src/strategy.cpp
+    src/vision_decode.cpp
     src/vision.cpp
     src/platform.cpp
     src/task_graph.cpp
